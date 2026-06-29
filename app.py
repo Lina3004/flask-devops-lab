@@ -35,7 +35,11 @@ def home():
     html = (
         '<h1>{{ name }}</h1>'
         '<p>Version: {{ ver }}</p>'
-        '<p><a href="/api/health">/api/health</a></p>'
+        '<ul>'
+        '<li><a href="/api/health">/api/health</a></li>'
+        '<li><a href="/api/config">/api/config</a></li>'
+        '<li><a href="/api/report">/api/report</a></li>'
+        '</ul>'
     )
     return render_template_string(
         html,
