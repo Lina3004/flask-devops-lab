@@ -29,6 +29,16 @@ def report():
         'uptime_seconds': round(time.time() - START_TIME, 2)
     })
 
+@app.get('/api/status')
+def status():
+    cfg = load_config()
+    routes = sorted(str(rule) for rule in app.url_map.iter_rules())
+    return jsonify({
+        'app_name': cfg['app_name'],
+        'version': cfg['version'],
+        'routes': routes
+    })
+
 @app.get('/')
 def home():
     cfg = load_config()
@@ -39,6 +49,7 @@ def home():
         '<li><a href="/api/health">/api/health</a></li>'
         '<li><a href="/api/config">/api/config</a></li>'
         '<li><a href="/api/report">/api/report</a></li>'
+        '<li><a href="/api/status">/api/status</a></li>'
         '</ul>'
     )
     return render_template_string(
